@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gacha Bot/login-Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00ff88;
+            --secondary: #00ccff;
+            --accent: #ff3366;
+            --dark: #0a0a1a;
+            --dark-light: #1a1a2e;
+            --success: #00ff88;
+            --warning: #ffcc00;
+            --gradient: linear-gradient(45deg, var(--primary), var(--secondary));
+            --gradient-dark: linear-gradient(135deg, var(--dark), var(--dark-light));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--gradient-dark);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* User Background Animation */
+        .user-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .user-particle {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, var(--primary), transparent);
+            border-radius: 50%;
+            filter: blur(20px);
+            animation: userFloat 25s infinite linear;
+            opacity: 0.1;
+        }
+
+        @keyframes userFloat {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.1;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translate(100vw, -100vh) rotate(720deg) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .user-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .user-logo {
+            font-size: 32px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Panel Cards */
+        .panel-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .panel-card h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        /* Verification Status */
+        .verification-status {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .status-pending {
+            background: rgba(255, 204, 0, 0.1);
+            color: var(--warning);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+        }
+
+        .status-verified {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .status-rejected {
+            background: rgba(255, 51, 102, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(255, 51, 102, 0.3);
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 16px 30px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 12px;
+            color: var(--dark);
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 255, 136, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Rewards Grid */
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .reward-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .reward-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .reward-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        /* History */
+        .history-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .history-item {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-time {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--gradient-dark);
+            border-left: 4px solid var(--primary);
+            border-radius: 10px;
+            padding: 20px;
+            min-width: 300px;
+            transform: translateX(400px);
+            transition: transform 0.3s ease-out;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            border-left-color: var(--accent);
+        }
+
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Logout Button */
+        .logout-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 1s ease-out;
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .user-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .rewards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- User Background -->
+    <div class="user-bg" id="userBg"></div>
+    
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="user-header">
+            <div class="user-logo">
+                <i class="fas fa-gamepad"></i>
+                <span>Gacha Bot Dashboard</span>
+            </div>
+            
+            <div class="user-info">
+                <div>
+                    <div id="userName">Loading...</div>
+                    <div style="font-size: 12px; color: var(--secondary);" id="userStatus">Loading...</div>
+                </div>
+                <div class="user-avatar" id="userAvatar">U</div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="stat-number" id="totalRewards">0</div>
+                <div class="stat-label">Rewards Received</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-number" id="userPoints">0</div>
+                <div class="stat-label">Points</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-number" id="verificationStatus">Pending</div>
+                <div class="stat-label">Verification</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <div class="stat-number" id="totalActivities">0</div>
+                <div class="stat-label">Activities</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Column -->
+            <div>
+                <!-- Verification Panel -->
+                <div class="panel-card">
+                    <h2><i class="fas fa-id-card"></i> Account Verification</h2>
+                    
+                    <div class="verification-status">
+                        <div class="status-badge status-pending" id="statusBadge">
+                            <i class="fas fa-clock"></i>
+                            <span>Pending Verification</span>
+                        </div>
+                        
+                        <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 20px;">
+                            Complete your verification to unlock all features and receive rewards.
+                        </p>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fab fa-telegram"></i>
+                                <span>Telegram ID</span>
+                            </label>
+                            <input type="text" id="telegramId" placeholder="Enter your Telegram ID (e.g., 1234567890)">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-key"></i>
+                                <span>Unique Code</span>
+                            </label>
+                            <input type="text" id="uniqueCode" placeholder="Enter unique code from admin">
+                        </div>
+                        
+                        <button class="btn" onclick="submitVerification()" id="verifyBtn">
+                            <i class="fas fa-paper-plane"></i> Submit for Verification
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rewards History -->
+                <div class="panel-card">
+                    <h2><i class="fas fa-history"></i> Recent Activities</h2>
+                    <div class="history-list" id="userHistory">
+                        <div style="text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.6);">
+                            <i class="fas fa-history"></i>
+                            <p style="margin-top: 10px;">No activities yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- Available Rewards -->
+                <div class="panel-card">
+                    <h2><i class="fas fa-gifts"></i> Available Rewards</h2>
+                    <div class="rewards-grid">
+                        <div class="reward-card">
+                            <div class="reward-icon">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <h3 style="margin-bottom: 10px;">Diamond Pack</h3>
+                            <p style="font-size: 14px; color: rgba(255, 255, 255, 0.7);">1000 Diamonds</p>
+                            <div style="margin-top: 15px;">
+                                <span class="status-badge status-pending" style="font-size: 12px;">
+                                    <i class="fas fa-lock"></i> Locked
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="reward-card">
+                            <div class="reward-icon">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <h3 style="margin-bottom: 10px;">Game Skin</h3>
+                            <p style="font-size: 14px; color: rgba(255, 255, 255, 0.7);">Epic Skin</p>
+                            <div style="margin-top: 15px;">
+                                <span class="status-badge status-pending" style="font-size: 12px;">
+                                    <i class="fas fa-lock"></i> Locked
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="reward-card">
+                            <div class="reward-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <h3 style="margin-bottom: 10px;">Gold Coins</h3>
+                            <p style="font-size: 14px; color: rgba(255, 255, 255, 0.7);">5000 Coins</p>
+                            <div style="margin-top: 15px;">
+                                <span class="status-badge status-pending" style="font-size: 12px;">
+                                    <i class="fas fa-lock"></i> Locked
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress -->
+                <div class="panel-card">
+                    <h2><i class="fas fa-chart-line"></i> Account Progress</h2>
+                    
+                    <div class="progress-container">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span>Verification</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span><i class="fas fa-check-circle"></i> Account Created</span>
+                            <i class="fas fa-check" style="color: var(--success);"></i>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span><i class="fas fa-id-card"></i> ID Submitted</span>
+                            <i class="fas fa-times" style="color: var(--accent);" id="idStatusIcon"></i>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span><i class="fas fa-key"></i> Code Verified</span>
+                            <i class="fas fa-times" style="color: var(--accent);" id="codeStatusIcon"></i>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span><i class="fas fa-gift"></i> Rewards Unlocked</span>
+                            <i class="fas fa-times" style="color: var(--accent);" id="rewardStatusIcon"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="panel-card">
+            <h2><i class="fas fa-info-circle"></i> How to Get Rewards</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div style="background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 12px;">
+                    <div style="font-size: 24px; color: var(--primary); margin-bottom: 10px;">1</div>
+                    <h3 style="margin-bottom: 10px;">Get Telegram ID</h3>
+                    <p style="font-size: 14px; color: rgba(255, 255, 255, 0.7);">
+                        Message @gachaSecret_bot on Telegram and type /id to get your Telegram ID
+                    </p>
+                </div>
+                
+                <div style="background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 12px;">
+                    <div style="font-size: 24px; color: var(--primary); margin-bottom: 10px;">2</div>
+                    <h3 style="margin-bottom: 10px;">Submit Verification</h3>
+                    <p style="font-size: 14px; color: rgba(255, 255, 255, 0.7);">
+                        Enter your Telegram ID and unique code above and click submit
+                    </p>
+                </div>
+                
+                <div style="background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 12px;">
+                    <div style="font-size: 24px; color: var(--primary); margin-bottom: 10px;">3</div>
+                    <h3 style="margin-bottom: 10px;">Wait for Approval</h3>
+                    <p style="font-size: 14px; color: rgba(255, 255, 255, 0.7);">
+                        Admin will verify your data manually. You'll receive notification when approved.
+                    </p>
+                </div>
+                
+                <div style="background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 12px;">
+                    <div style="font-size: 24px; color: var(--primary); margin-bottom: 10px;">4</div>
+                    <h3 style="margin-bottom: 10px;">Receive Rewards</h3>
+                    <p style="font-size: 14px; color: rgba(255, 255, 255, 0.7);">
+                        Once verified, you'll receive rewards directly to your Telegram account
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let users = JSON.parse(localStorage.getItem('gacha_users')) || {};
+        let currentUser = null;
+        let userData = null;
+        
+        // Telegram Bot Configuration
+        const BOT_TOKEN = '8546710411:AAHQScSQ7C8Z2LjkKYPprdnNB5ZeSljp2T8';
+        const ADMIN_IDS = ['8166195309', '8340404325'];
+        
+        // Create background animation
+        function createUserBackground() {
+            const userBg = document.getElementById('userBg');
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'user-particle';
+                particle.style.width = Math.random() * 150 + 50 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.top = Math.random() * 100 + 'vh';
+                particle.style.animationDelay = Math.random() * 25 + 's';
+                particle.style.animationDuration = Math.random() * 30 + 20 + 's';
+                userBg.appendChild(particle);
+            }
+        }
+        
+        // Check user authentication
+        function checkUserAuth() {
+            const savedUser = localStorage.getItem('current_user');
+            if (!savedUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            const userData = JSON.parse(savedUser);
+            if (!users[userData.username] || 
+                users[userData.username].password !== userData.password || 
+                users[userData.username].role !== 'user') {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            currentUser = users[userData.username];
+            currentUser.username = userData.username;
+            userData = currentUser;
+            
+            // Update user UI
+            updateUserUI();
+            loadUserData();
+        }
+        
+        // Update user UI
+        function updateUserUI() {
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userStatus').textContent = 'User Account';
+            document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            
+            // Fill existing data
+            if (currentUser.telegramId) {
+                document.getElementById('telegramId').value = currentUser.telegramId;
+            }
+            if (currentUser.uniqueCode) {
+                document.getElementById('uniqueCode').value = currentUser.uniqueCode;
+            }
+        }
+        
+        // Load user data
+        function loadUserData() {
+            // Load user history
+            const activities = JSON.parse(localStorage.getItem('user_activities_' + currentUser.username) || '[]');
+            document.getElementById('totalActivities').textContent = activities.length;
+            
+            // Update verification status
+            updateVerificationStatus();
+            
+            // Load user points
+            const points = localStorage.getItem('user_points_' + currentUser.username) || '0';
+            document.getElementById('userPoints').textContent = points;
+            
+            // Load rewards count
+            const rewards = localStorage.getItem('user_rewards_' + currentUser.username) || '0';
+            document.getElementById('totalRewards').textContent = rewards;
+            
+            // Load history
+            loadUserHistory();
+            
+            // Update progress
+            updateProgress();
+        }
+        
+        // Update verification status
+        function updateVerificationStatus() {
+            const statusBadge = document.getElementById('statusBadge');
+            const statusIcon = document.getElementById('verificationStatus');
+            
+            let status = 'pending';
+            let badgeClass = 'status-pending';
+            let badgeIcon = 'fa-clock';
+            let statusText = 'Pending';
+            
+            if (currentUser.telegramId && currentUser.uniqueCode) {
+                // Check if admin has verified
+                const verifications = JSON.parse(localStorage.getItem('verifications') || '[]');
+                const userVerification = verifications.find(v => v.username === currentUser.username);
+                
+                if (userVerification) {
+                    if (userVerification.status === 'approved') {
+                        status = 'verified';
+                        badgeClass = 'status-verified';
+                        badgeIcon = 'fa-check-circle';
+                        statusText = 'Verified';
+                    } else if (userVerification.status === 'rejected') {
+                        status = 'rejected';
+                        badgeClass = 'status-rejected';
+                        badgeIcon = 'fa-times-circle';
+                        statusText = 'Rejected';
+                    }
+                }
+            } else if (currentUser.telegramId) {
+                statusText = 'Waiting Code';
+                badgeIcon = 'fa-key';
+            }
+            
+            statusBadge.className = `status-badge ${badgeClass}`;
+            statusBadge.innerHTML = `<i class="fas ${badgeIcon}"></i><span>${statusText}</span>`;
+            
+            statusIcon.textContent = statusText;
+            statusIcon.style.color = status === 'verified' ? 'var(--success)' : 
+                                   status === 'rejected' ? 'var(--accent)' : 'var(--warning)';
+        }
+        
+        // Load user history
+        function loadUserHistory() {
+            const historyList = document.getElementById('userHistory');
+            const activities = JSON.parse(localStorage.getItem('user_activities_' + currentUser.username) || '[]');
+            
+            if (activities.length === 0) {
+                historyList.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.6);">
+                        <i class="fas fa-history"></i>
+                        <p style="margin-top: 10px;">No activities yet</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            activities.slice(-10).reverse().forEach(activity => {
+                html += `
+                    <div class="history-item">
+                        <div>
+                            <div>${activity.message}</div>
+                            <div class="history-time">${activity.time}</div>
+                        </div>
+                        ${activity.type === 'success' ? 
+                            '<i class="fas fa-check" style="color: var(--success);"></i>' : 
+                          activity.type === 'error' ? 
+                            '<i class="fas fa-times" style="color: var(--accent);"></i>' :
+                            '<i class="fas fa-info-circle" style="color: var(--secondary);"></i>'
+                        }
+                    </div>
+                `;
+            });
+            
+            historyList.innerHTML = html;
+        }
+        
+        // Update progress
+        function updateProgress() {
+            let progress = 0;
+            
+            // Account created - always true
+            progress += 25;
+            
+            // ID submitted
+            if (currentUser.telegramId) {
+                progress += 25;
+                document.getElementById('idStatusIcon').className = 'fas fa-check';
+                document.getElementById('idStatusIcon').style.color = 'var(--success)';
+            }
+            
+            // Code verified
+            if (currentUser.uniqueCode) {
+                progress += 25;
+                document.getElementById('codeStatusIcon').className = 'fas fa-check';
+                document.getElementById('codeStatusIcon').style.color = 'var(--success)';
+            }
+            
+            // Rewards unlocked
+            const rewards = parseInt(localStorage.getItem('user_rewards_' + currentUser.username) || '0');
+            if (rewards > 0) {
+                progress += 25;
+                document.getElementById('rewardStatusIcon').className = 'fas fa-check';
+                document.getElementById('rewardStatusIcon').style.color = 'var(--success)';
+            }
+            
+            // Update progress bar
+            document.getElementById('progressPercent').textContent = `${progress}%`;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+        
+        // Add user activity
+        function addUserActivity(message, type = 'info') {
+            const activities = JSON.parse(localStorage.getItem('user_activities_' + currentUser.username) || '[]');
+            activities.push({
+                message: message,
+                type: type,
+                time: new Date().toLocaleString('id-ID')
+            });
+            
+            localStorage.setItem('user_activities_' + currentUser.username, JSON.stringify(activities));
+            loadUserHistory();
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const container = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = `notification ${type === 'error' ? 'error' : ''}`;
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                    <div style="flex: 1;">
+                        <strong>${type === 'success' ? 'Success!' : 'Error!'}</strong>
+                        <div style="margin-top: 5px; font-size: 14px;">${message}</div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" 
+                            style="background: none; border: none; color: white; cursor: pointer; font-size: 18px;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            container.appendChild(notification);
+            
+            // Show with animation
+            setTimeout(() => notification.classList.add('show'), 10);
+            
+            // Auto remove
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        if (notification.parentNode) notification.parentNode.removeChild(notification);
+                    }, 300);
+                }
+            }, 5000);
+        }
+        
+        // Submit verification
+        async function submitVerification() {
+            const telegramId = document.getElementById('telegramId').value.trim();
+            const uniqueCode = document.getElementById('uniqueCode').value.trim();
+            const button = document.getElementById('verifyBtn');
+            
+            if (!telegramId) {
+                showNotification('Please enter your Telegram ID', 'error');
+                return;
+            }
+            
+            if (!uniqueCode) {
+                showNotification('Please enter unique code', 'error');
+                return;
+            }
+            
+            if (!/^\d+$/.test(telegramId)) {
+                showNotification('Telegram ID must be numeric', 'error');
+                return;
+            }
+            
+            // Show loading
+            const originalText = button.innerHTML;
+            button.innerHTML = '<div class="loading"></div> Submitting...';
+            button.disabled = true;
+            
+            try {
+                // Get user IP
+                const ipResponse = await fetch('https://api.ipify.org?format=json');
+                const ipData = await ipResponse.json();
+                
+                // Prepare message for admin
+                const message = `📋 USER VERIFICATION REQUEST\n\n` +
+                               `👤 User: ${currentUser.name}\n` +
+                               `📱 Username: ${currentUser.username}\n` +
+                               `🆔 Telegram ID: ${telegramId}\n` +
+                               `🔑 Unique Code: ${uniqueCode}\n` +
+                               `🌐 IP Address: ${ipData.ip}\n` +
+                               `📱 Browser: ${navigator.userAgent.substring(0, 50)}...\n` +
+                               `🕐 Time: ${new Date().toLocaleString('id-ID')}\n\n` +
+                               `⚠️ MANUAL VERIFICATION REQUIRED`;
+                
+                // Send to all admin
+                let successCount = 0;
+                for (const adminId of ADMIN_IDS) {
+                    const result = await sendTelegramMessage(adminId, message);
+                    if (result) successCount++;
+                }
+                
+                if (successCount > 0) {
+                    // Save user data
+                    currentUser.telegramId = telegramId;
+                    currentUser.uniqueCode = uniqueCode;
+                    users[currentUser.username] = currentUser;
+                    localStorage.setItem('gacha_users', JSON.stringify(users));
+                    
+                    // Add verification record
+                    const verifications = JSON.parse(localStorage.getItem('verifications') || '[]');
+                    verifications.push({
+                        username: currentUser.username,
+                        telegramId: telegramId,
+                        uniqueCode: uniqueCode,
+                        status: 'pending',
+                        submittedAt: new Date().toISOString(),
+                        ip: ipData.ip
+                    });
+                    localStorage.setItem('verifications', JSON.stringify(verifications));
+                    
+                    // Add user activity
+                    addUserActivity('Submitted verification data to admin', 'success');
+                    
+                    showNotification('✅ Verification data submitted to admin!', 'success');
+                    
+                    // Update UI
+                    updateVerificationStatus();
+                    updateProgress();
+                    
+                } else {
+                    showNotification('❌ Failed to submit verification', 'error');
+                    addUserActivity('Failed to submit verification', 'error');
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('❌ Error submitting verification', 'error');
+                addUserActivity('Error submitting verification', 'error');
+            } finally {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        }
+        
+        // Send Telegram message
+        async function sendTelegramMessage(chatId, text) {
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        text: text,
+                        parse_mode: 'HTML'
+                    })
+                });
+                
+                const data = await response.json();
+                return data.ok === true;
+            } catch (error) {
+                console.error('Error sending to Telegram:', error);
+                return false;
+            }
+        }
+        
+        // Logout
+        function logout() {
+            localStorage.removeItem('current_user');
+            window.location.href = 'index.html';
+        }
+        
+        // Check for incoming rewards
+        function checkRewards() {
+            // Simulate checking for new rewards
+            setTimeout(() => {
+                const hasNewRewards = Math.random() > 0.8; // 20% chance
+                if (hasNewRewards) {
+                    showNotification('🎁 New reward available! Check your Telegram.', 'success');
+                    
+                    // Add activity
+                    addUserActivity('Received new reward notification', 'success');
+                }
+            }, 5000);
+        }
+        
+        // Initialize user dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            createUserBackground();
+            checkUserAuth();
+            
+            // Start checking for rewards
+            setInterval(checkRewards, 30000); // Check every 30 seconds
+            
+            // Auto refresh user data
+            setInterval(() => {
+                users = JSON.parse(localStorage.getItem('gacha_users') || '{}');
+                if (currentUser && users[currentUser.username]) {
+                    currentUser = users[currentUser.username];
+                    updateUserUI();
+                    loadUserData();
+                }
+            }, 10000); // Refresh every 10 seconds
+        });
+    </script>
+</body>
+</html>
